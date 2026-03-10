@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>नियुक्ति पत्र प्रणाली - भीम आर्मी</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Noto Serif Devanagari', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: box-shadow 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .card h3 {
+            color: #1e3c72;
+            border-bottom: 2px solid #1e3c72;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.2s ease;
+            background-color: #fafafa;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #1e3c72;
+            background-color: #fff;
+        }
+
+        .btn {
+            background: #1e3c72;
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:hover {
+            background: #143055;
+        }
+
+        .btn-success {
+            background: #2a7a3b;
+        }
+
+        .btn-success:hover {
+            background: #1e5f2c;
+        }
+
+        .result-card {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .result-card.success {
+            background: #e2f0e6;
+            color: #1e5f2c;
+            border: 1px solid #b8d9c2;
+            display: block;
+        }
+
+        .result-card.error {
+            background: #fce8e8;
+            color: #a13e3e;
+            border: 1px solid #f5c2c2;
+            display: block;
+        }
+
+        .result-card.info {
+            background: #e1eef7;
+            color: #1a4b6d;
+            border: 1px solid #b8d4e3;
+            display: block;
+        }
+
+        .search-section {
+            grid-column: span 2;
+        }
+
+        .download-section {
+            margin-top: 25px;
+            text-align: center;
+            padding: 20px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            display: none;
+            border: 1px solid #dde2e8;
+        }
+
+        .record-info {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border-left: 4px solid #1e3c72;
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .record-info p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #e3e6ea;
+            border-top: 3px solid #1e3c72;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-section {
+                grid-column: span 1;
+            }
+        }
+
+        .small-note {
+            font-size: 12px;
+            color: #5f6b7a;
+            margin-top: 4px;
+        }
+
+        .inline-download {
+            display: inline-block;
+            margin-left: 15px;
+            padding: 8px 20px;
+            background: #1e3c72;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+        .inline-download:hover {
+            background: #0f2b4f;
+        }
+        .success-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1 class="header-title">भीम आर्मी भारत एकता मिशन · नियुक्ति पत्र प्रणाली</h1>
+        
+        <div class="grid-container">
+            <!-- Entry Form Card -->
+            <div class="card">
+                <h3>नया नियुक्ति पत्र</h3>
+                <form id="entryForm">
+                    <div class="form-group">
+                        <label>रेफरेंस नंबर <span style="color:red;">*</span></label>
+                        <input type="text" id="ref" placeholder="उदा. HPBA.Kullu-003" required>
+                        <div class="small-note">अद्वितीय रेफरेंस नंबर (आप स्वयं निर्धारित करें)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>तारीख <span style="color:red;">*</span></label>
+                        <input type="date" id="date" required max="<?php echo date('Y-m-d'); ?>">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>पद <span style="color:red;">*</span></label>
+                        <input type="text" id="pad" placeholder="जैसे: जिला अध्यक्ष" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>पदाधिकारी का नाम व पता <span style="color:red;">*</span></label>
+                        <input type="text" id="nameAddress" placeholder="नाम, पूरा पता" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>मोबाइल नंबर <span style="color:red;">*</span></label>
+                        <input type="tel" id="mobile" placeholder="10 अंकों का मोबाइल नंबर" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="saveBtn">
+                        <span>नियुक्ति पत्र सहेजें</span>
+                        <span class="loading" style="display: none;"></span>
+                    </button>
+                </form>
+                
+                <div id="result" class="result-card"></div>
+            </div>
+            
+            <!-- Search Card -->
+            <div class="card">
+                <h3>रिकॉर्ड खोजें</h3>
+                <div class="form-group">
+                    <label>मोबाइल / नाम / रेफरेंस नंबर</label>
+                    <input type="text" id="searchQuery" placeholder="कुछ भी टाइप करें...">
+                </div>
+                
+                <button onclick="searchRecord()" class="btn" id="searchBtn">
+                    <span>खोजें</span>
+                    <span class="loading" style="display: none;"></span>
+                </button>
+                
+                <div id="searchResult" class="result-card"></div>
+            </div>
+        </div>
+        
+        <!-- Download Section -->
+        <div class="download-section" id="downloadSection">
+            <h3 style="color: #1e3c72; margin-bottom: 15px; font-weight: 500;">नियुक्ति पत्र तैयार है</h3>
+            <div id="recordDisplay" class="record-info"></div>
+            <button onclick="downloadLetter()" class="btn btn-success" style="width: auto; padding: 12px 40px;">
+                पीडीएफ डाउनलोड करें
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Updated API endpoint
+        const api = "https://script.google.com/macros/s/AKfycbxhsOPy3XHjsVBxXAtPYGsj8Y7ql-0i_6v51taaMGLOgntR3h3YhHXaguiqIfIVIMoI/exec";
+        let currentData = null;
+
+        // Show alert function (minimal, using result cards)
+        function showAlert(message, type = 'success', targetId = 'result') {
+            const resultDiv = document.getElementById(targetId);
+            resultDiv.className = `result-card ${type}`;
+            resultDiv.innerHTML = message;
+        }
+
+        // Show loading state
+        function setLoading(buttonId, isLoading) {
+            const btn = document.getElementById(buttonId);
+            const span = btn.querySelector('span:first-child');
+            const loader = btn.querySelector('.loading');
+            
+            if (isLoading) {
+                span.style.opacity = '0.7';
+                loader.style.display = 'inline-block';
+                btn.disabled = true;
+            } else {
+                span.style.opacity = '1';
+                loader.style.display = 'none';
+                btn.disabled = false;
+            }
+        }
+
+        // Form submit handler - matches the required payload exactly
+        document.getElementById("entryForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            // Validation
+            const mobile = document.getElementById("mobile").value;
+            if (!/^\d{10}$/.test(mobile)) {
+                showAlert('❌ कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें', 'error', 'result');
+                return;
+            }
+
+            const ref = document.getElementById("ref").value.trim();
+            if (!ref) {
+                showAlert('❌ रेफरेंस नंबर आवश्यक है', 'error', 'result');
+                return;
+            }
+
+            // Payload exactly as per sample: { action: "CREATE", data: { ref, pad, nameAddress, mobile } }
+            const payload = {
+                action: "CREATE",
+                data: {
+                    ref: ref,
+                    pad: document.getElementById("pad").value,
+                    nameAddress: document.getElementById("nameAddress").value,
+                    mobile: mobile
+                }
+            };
+
+            setLoading('saveBtn', true);
+
+            try {
+                const response = await fetch(api, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const res = await response.json();
+
+                if (res && res.success) {
+                    // Prepare currentData for download
+                    currentData = {
+                        ref: res.refNo || ref,
+                        date: document.getElementById("date").value,
+                        pad: payload.data.pad,
+                        nameAddress: payload.data.nameAddress,
+                        mobile: payload.data.mobile
+                    };
+
+                    // Show success message with inline download button
+                    const successMsg = `
+                        <div class="success-row">
+                            <span>✅ नियुक्ति पत्र सहेजा गया। रेफरेंस: ${currentData.ref}</span>
+                            <button class="inline-download" onclick="downloadLetter(); return false;">पीडीएफ डाउनलोड करें</button>
+                        </div>
+                    `;
+                    showAlert(successMsg, 'success', 'result');
+                    
+                    // Also populate and show the full download section
+                    displayRecord(currentData);
+                    document.getElementById("downloadSection").style.display = "block";
+                    
+                    // Reset form, keep date default
+                    document.getElementById("entryForm").reset();
+                    document.getElementById('date').valueAsDate = new Date();
+                } else {
+                    throw new Error(res.message || 'सर्वर से अज्ञात त्रुटि');
+                }
+            } catch (error) {
+                showAlert('❌ त्रुटि: ' + error.message, 'error', 'result');
+            } finally {
+                setLoading('saveBtn', false);
+            }
+        });
+
+        // Search function
+        async function searchRecord() {
+            const query = document.getElementById("searchQuery").value.trim();
+            
+            if (!query) {
+                showAlert('❌ कृपया खोजने के लिए कुछ लिखें', 'error', 'searchResult');
+                return;
+            }
+
+            setLoading('searchBtn', true);
+
+            try {
+                const response = await fetch(api, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "SEARCH",
+                        query: query
+                    })
+                });
+                const res = await response.json();
+
+                if (res.results && res.results.length > 0) {
+                    const r = res.results[0];
+                    
+                    currentData = {
+                        ref: r["Ref No"] || r["ref"] || "N/A",
+                        date: r["Date"] || r["date"] || "",
+                        pad: r["Pad"] || r["pad"] || "",
+                        nameAddress: r["Padadhikari Name v Pata"] || r["nameAddress"] || "",
+                        mobile: r["Mobile Number"] || r["mobile"] || ""
+                    };
+
+                    showAlert(`✅ रिकॉर्ड मिला: ${currentData.nameAddress}`, 'success', 'searchResult');
+
+                    displayRecord(currentData);
+                    document.getElementById("downloadSection").style.display = "block";
+                } else {
+                    showAlert('❌ कोई रिकॉर्ड नहीं मिला', 'error', 'searchResult');
+                }
+            } catch (error) {
+                showAlert('❌ त्रुटि: ' + error.message, 'error', 'searchResult');
+            } finally {
+                setLoading('searchBtn', false);
+            }
+        }
+
+        // Display record in download section
+        function displayRecord(data) {
+            document.getElementById("recordDisplay").innerHTML = `
+                <p><strong>रेफरेंस नंबर:</strong> ${data.ref || 'N/A'}</p>
+                <p><strong>तारीख:</strong> ${data.date || 'N/A'}</p>
+                <p><strong>पद:</strong> ${data.pad || 'N/A'}</p>
+                <p><strong>नाम व पता:</strong> ${data.nameAddress || 'N/A'}</p>
+                <p><strong>मोबाइल:</strong> ${data.mobile || 'N/A'}</p>
+            `;
+        }
+
+        // Download letter function (professional, no emojis, no footer line)
+        function downloadLetter() {
+            if (!currentData) {
+                showAlert('❌ पहले कोई रिकॉर्ड चुनें', 'error', 'result');
+                return;
+            }
+
+            // Format date for display (DD/MM/YYYY)
+            let formattedDate = '15/03/2026';
+            if (currentData.date) {
+                try {
+                    const d = new Date(currentData.date);
+                    if (!isNaN(d.getTime())) {
+                        const day = String(d.getDate()).padStart(2, '0');
+                        const month = String(d.getMonth() + 1).padStart(2, '0');
+                        const year = d.getFullYear();
+                        formattedDate = `${day}/${month}/${year}`;
+                    }
+                } catch (e) { /* fallback */ }
+            }
+
+            const html = `
+            <!DOCTYPE html>
+            <html lang="hi">
+            <head>
+                <meta charset="UTF-8">
+                <title>नियुक्ति पत्र - भीम आर्मी</title>
+                <style>
+                    body {
+                        font-family: "Noto Serif Devanagari", "Times New Roman", serif;
+                        background: #e6e9ef;
+                        padding: 30px;
+                        margin: 0;
+                    }
+                    .paper {
+                        width: 800px;
+                        margin: auto;
+                        background: white;
+                        padding: 35px;
+                        box-shadow: 0 0 20px rgba(0,0,0,0.15);
+                        border-radius: 4px;
+                    }
+                    .header {
+                        display: grid;
+                        grid-template-columns: 1fr 200px 1fr;
+                        align-items: center;
+                        gap: 10px;
+                    }
+                    .header-left, .header-right {
+                        font-size: 14px;
+                    }
+                    .header-left {
+                        text-align: left;
+                    }
+                    .header-right {
+                        text-align: right;
+                    }
+                    .header-center {
+                        text-align: center;
+                    }
+                    .header-center img {
+                        width: 110px;
+                        height: auto;
+                    }
+                    .name {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1e3c72;
+                        margin: 5px 0 2px;
+                    }
+                    .designation {
+                        font-size: 13px;
+                        color: #2a4b7c;
+                        margin-bottom: 6px;
+                        line-height: 1.4;
+                    }
+                    .double-line {
+                        border-top: 2px solid #1e3c72;
+                        border-bottom: 2px solid #1e3c72;
+                        height: 5px;
+                        margin-top: 15px;
+                    }
+                    .ref-row {
+                        display: flex;
+                        justify-content: space-between;
+                        margin-top: 15px;
+                        font-weight: 500;
+                        font-size: 14px;
+                        color: #2c3e50;
+                    }
+                    .title {
+                        text-align: center;
+                        font-size: 24px;
+                        margin-top: 25px;
+                        margin-bottom: 20px;
+                        font-weight: 600;
+                        text-decoration: underline;
+                        color: #1e3c72;
+                        letter-spacing: 1px;
+                    }
+                    .content {
+                        margin-top: 25px;
+                        font-size: 16px;
+                        line-height: 1.8;
+                        text-align: justify;
+                    }
+                    .appointment {
+                        margin-top: 25px;
+                        font-size: 16px;
+                        line-height: 2;
+                        background: #f5f8fc;
+                        padding: 20px;
+                        border-radius: 4px;
+                        border-left: 4px solid #1e3c72;
+                    }
+                    .signatures {
+                        margin-top: 60px;
+                        display: flex;
+                        justify-content: space-between;
+                        text-align: center;
+                    }
+                    .sign {
+                        width: 220px;
+                    }
+                    .sign-box {
+                        width: 140px;
+                        height: 60px;
+                        margin: 0 auto 8px;
+                        overflow: hidden;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-bottom: 1px dashed #4a6a8a;
+                        padding-bottom: 8px;
+                    }
+                    .sign-box img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: contain;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="paper">
+                    <!-- HEADER (clean, professional) -->
+                    <div class="header">
+                        <div class="header-left">
+                            <div class="name">एड. चन्द्र शेखर आज़ाद</div>
+                            <div class="designation">भीम आर्मी चीफ व राष्ट्रीय अध्यक्ष</div>
+                            <div class="designation">आसपा सांसद, नगीना लोकसभा</div>
+                            
+                            <div class="name" style="margin-top: 15px;">विनय रतन सिंह</div>
+                            <div class="designation">राष्ट्रीय अध्यक्ष, भीम आर्मी भारत एकता मिशन</div>
+                        </div>
+
+                        <div class="header-center">
+                            <img src="https://bhimarmyektamission.in/webimg/1000066675_02222026070357.jpg" alt="भीम आर्मी लोगो">
+                        </div>
+
+                        <div class="header-right">
+                            <div class="name">हितेश माही</div>
+                            <div class="designation">राष्ट्रीय महासचिव, भीम आर्मी</div>
+                            <div class="designation">प्रभारी - आज़ाद समाज पार्टी (कांशीराम)</div>
+                            <div class="designation">पंजाब, हिमाचल प्रदेश</div>
+                            
+                            <div class="name" style="margin-top: 15px;">राम लाल कुलवी</div>
+                            <div class="designation">प्रदेश कार्यवाहक अध्यक्ष (हि. प्र.)</div>
+                        </div>
+                    </div>
+
+                    <div class="double-line"></div>
+
+                    <!-- REFERENCE LINE -->
+                    <div class="ref-row">
+                        <div>Ref. No. ${currentData.ref || 'HPBA.Kullu-003'}</div>
+                        <div>दिनांक: ${formattedDate}</div>
+                    </div>
+
+                    <!-- TITLE -->
+                    <div class="title">नियुक्ति पत्र</div>
+
+                    <!-- BODY CONTENT -->
+                    <div class="content">
+                        परम पूज्य बाबा साहब डॉ. भीमराव अंबेडकर जी और मान्यवर साहब कांशीराम जी की विचारधारा 'बहुजन हिताय बहुजन सुखाय' के मिशन को आगे बढ़ाने के लिए भीम आर्मी भारत एकता मिशन हिमाचल प्रदेश के माननीय प्रदेश प्रभारी हितेश माही को विश्वास में लेकर निम्नलिखित पद पर नियुक्ति की जाती है।
+                    </div>
+
+                    <div class="appointment">
+                        <strong>पद:</strong> ${currentData.pad || 'जिला अध्यक्ष'}  
+                        <br><br>
+                        <strong>पदाधिकारी का नाम व पता:</strong> ${currentData.nameAddress || 'राम लाल, कुल्लू हिमाचल प्रदेश'}  
+                        <br><br>
+                        <strong>मोबाइल नंबर:</strong> ${currentData.mobile || '9876543210'}
+                    </div>
+
+                    <div class="content">
+                        हमें पूर्ण विश्वास है कि आप इस महत्वपूर्ण जिम्मेदारी को निष्ठा और ईमानदारी के साथ निभाएंगे। आपके उज्जवल भविष्य की मंगलकामनाएं।
+                    </div>
+
+                    <!-- SIGNATURES -->
+                    <div class="signatures">
+                        <div class="sign">
+                            <div class="sign-box">
+                                <img src="https://res.cloudinary.com/dmmsfviuy/image/upload/v1773124049/sign_prabhari_ggzwpr.jpg" alt="हितेश माही हस्ताक्षर">
+                            </div>
+                            हितेश माही<br>
+                            राष्ट्रीय महासचिव
+                        </div>
+
+                        <div class="sign">
+                            <div class="sign-box">
+                                <img src="https://res.cloudinary.com/dmmsfviuy/image/upload/v1773123978/f0f2ffcd-2f07-4730-9b83-e3d5ba53e62c_je8igo.jpg" alt="राम लाल कुलवी हस्ताक्षर">
+                            </div>
+                            राम लाल कुलवी<br>
+                            प्रदेश कार्यवाहक अध्यक्ष (हि. प्र.)
+                        </div>
+                    </div>
+                </div>
+            </body>
+            </html>
+            `;
+
+            const win = window.open('', '_blank');
+            win.document.write(html);
+            win.document.close();
+            
+            setTimeout(() => {
+                win.focus();
+                win.print();
+            }, 400);
+        }
+
+        // Set today's date as default
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Mobile number validation: only digits, max 10
+        document.getElementById('mobile').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        });
+
+        // Enter key for search
+        document.getElementById('searchQuery').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchRecord();
+            }
+        });
+
+        // Optional: clear download section if starting fresh
+        document.getElementById('entryForm').addEventListener('reset', function() {
+            document.getElementById("downloadSection").style.display = "none";
+        });
+    </script>
+</body>
+</html>
